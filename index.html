@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Broadcast | CrumbCast</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div><div class="brand">🍪 CRUMBCAST 09</div><div class="tag">THE BAKERY SHOP TELEVISION NETWORK</div></div><div class="tag">LOCAL VIEWER ID: {{ visitor }}</div></header>
+<main><div class="screen"><div class="tvtop"><span>CHANNEL 09 • ANALOG SIGNAL</span><span>LIVE / 06:59 AM</span></div><div class="noise"><div class="tag">CRUMB & CO. • SINCE 1958</div><h1>THE LAST BROADCAST</h1><p>“THE MORNING BATCH WAS NEVER DELIVERED.”</p><p>IF YOU CAN RESTORE THE SIGNAL, YOU CAN FIND THE MISSING EDITION.</p></div><div class="tvtop"><span>NO SIGNAL? CHECK THE BAKERY ARCHIVE.</span><span>CC-09</span></div></div>
+<h2>Investigate the shop</h2><p>The bakery's old television is looping fragments from the morning the newspaper vanished. Four records survived the power cut. One of them is misleading.</p>
+<div class="grid"><a class="card" href="/broadcast"><b>📺 Broadcast Archive</b><span>Caption fragments recorded by the shop television.</span></a><a class="card" href="/menu"><b>🥐 Today's Menu</b><span>Tray positions and the baker's serving notes.</span></a><a class="card" href="/maintenance"><b>🔧 Maintenance Log</b><span>Oven lamp status and a clock discrepancy.</span></a><a class="card" href="/receipts"><b>🧾 Receipt Drawer</b><span>Four tickets from the missing morning batch.</span></a></div>
+<div class="note"><b>Shopkeeper's warning:</b> “The TV tells the truth, but never in the order you expect. The wall clock is a liar. And one receipt belongs to a batch that never made it out of the oven.”</div>
+<h2>Restore the broadcast</h2><p class="small">Enter the recovered flag in the required format: <code>cookies{...}</code></p>
+<form id="flagform"><input name="flag" placeholder="cookies{...}" autocomplete="off" required><button>CHECK SIGNAL</button></form><div id="result"></div>
+</main><footer>CRUMBCAST 09 • A COOKIES CTF WEB CHALLENGE • FICTIONAL BAKERY SYSTEM</footer>
+<script>
+document.getElementById('flagform').addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(e.target);const r=await fetch('/signal-check',{method:'POST',body:fd});const d=await r.json();document.getElementById('result').textContent=d.message;});
+</script></body></html>
